@@ -3,6 +3,12 @@ updates:
   - package-ecosystem: npm
     directory: "/"
     schedule: { interval: weekly }
+    # Packages that must move together get one pull request.
+    groups:
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      vite:
+        patterns: ["vite", "@vitejs/*"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule: { interval: weekly }
